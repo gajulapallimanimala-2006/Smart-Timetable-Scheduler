@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% from "_grid.html" import timetable %}{% block content %}
-<h1>{{ title }}</h1>
-{% if note %}<p>{{ note }}</p>{% endif %}
-{% for b in blocks %}
-  {% if b.has_entries %}<section class="panel">{{ timetable(b.grid, periods, mode) }}</section>
-  {% else %}<p>No timetable entries match your account yet.</p>{% endif %}
-{% endfor %}
-{% endblock %}

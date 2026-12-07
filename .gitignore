@@ -4,3 +4,4 @@ __pycache__/
 instance/
 .env
 *.db
+/smart_timetable_miniproject_v2/
