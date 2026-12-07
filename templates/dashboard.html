@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% from "_grid.html" import timetable %}{% block content %}
+<h1>Welcome, {{ session.username }}!</h1>
+<p>Your role: <b>{{ session.role|title }}</b></p>
+
+{% if session.role == 'admin' %}
+<section class="panel"><h2>Admin actions</h2>
+  <p>Create departments &amp; sections, add subjects, then generate a clash-checked Monday–Saturday timetable.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('departments') }}">Departments</a>
+    <a class="button" href="{{ url_for('subjects') }}">Subjects</a>
+    <form method="post" action="{{ url_for('generate') }}" class="inline">
+      <select name="department_id">
+        <option value="all">All departments</option>
+        {% for d in departments %}<option value="{{ d.id }}" {{ 'selected' if dept and dept.id == d.id }}>{{ d.code }} only</option>{% endfor %}
+      </select>
+      <button>Generate timetable</button>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel"><h2>Department timetables</h2>
+{% if departments %}
+  <form method="get" class="inline"><label class="inline-label">Department
+    <select name="dept" onchange="this.form.submit()">
+      {% for d in departments %}<option value="{{ d.id }}" {{ 'selected' if dept and dept.id == d.id }}>{{ d.code }} — {{ d.name }}</option>{% endfor %}
+    </select></label><noscript><button>Show</button></noscript></form>
+{% else %}<p>No departments yet.{% if session.role == 'admin' %} <a href="{{ url_for('departments') }}">Create one</a>.{% endif %}</p>{% endif %}
+</section>
+
+{% for b in blocks %}
+<section class="panel">
+  <h2>{{ b.section.label }}</h2>
+  {% if b.has_entries %}{{ timetable(b.grid, periods, 'section') }}
+  {% else %}<p>No timetable generated for this section yet.</p>{% endif %}
+</section>
+{% endfor %}
+{% endblock %}

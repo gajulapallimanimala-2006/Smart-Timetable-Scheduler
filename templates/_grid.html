@@ -1,0 +1,23 @@
+{# Horizontal timetable: Days run down the left, Period 1..7 run across the top.
+   mode = 'section' -> show faculty + room ; mode = 'faculty' -> show section + room #}
+{% macro timetable(rows, periods, mode) %}
+<div class="table-wrap">
+<table class="tt">
+  <thead><tr><th class="day-col">Day</th>{% for p in periods %}<th>Period {{ p }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr><th class="day-col">{{ row.day }}</th>
+    {% for c in row.cells %}
+      {% if c.entry %}
+      <td colspan="{{ c.span }}" class="slot {{ 'lab' if c.entry.kind == 'Lab' else 'theory' }}">
+        <b>{{ c.entry.subject }}</b>
+        <small>{% if mode == 'faculty' %}{{ c.entry.section.label }}{% else %}{{ c.entry.faculty }}{% endif %} · {{ c.entry.room }}</small>
+      </td>
+      {% else %}<td class="slot empty">—</td>{% endif %}
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}

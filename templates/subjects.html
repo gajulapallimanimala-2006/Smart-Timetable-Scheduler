@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}<h1>Manage Subjects</h1><section class="panel">
+{% if sections %}
+<form method="post"><div class="grid">
+<label>Subject name<input name="name" required></label>
+<label>Department / Section<select name="section_id" required>
+  {% for s in sections %}<option value="{{ s.id }}">{{ s.label }} — {{ s.department.name }}</option>{% endfor %}</select></label>
+<label>Faculty username<input name="faculty" list="faculty-list" placeholder="faculty1" required></label>
+<datalist id="faculty-list">{% for f in faculty_users %}<option value="{{ f.username }}">{% endfor %}</datalist>
+<label>Room<input name="room" placeholder="R101" required></label>
+<label>Type<select name="kind"><option>Theory</option><option>Lab</option></select></label>
+<label>Periods per week<input type="number" name="periods_per_week" value="4" min="1" max="10" required>
+  <small class="hint">For a Lab this is the number of 2-period sessions.</small></label>
+</div><button>Add subject</button></form>
+{% else %}<p>Create a <a href="{{ url_for('departments') }}">department</a> first.</p>{% endif %}
+</section>
+<section class="panel"><h2>Current subjects</h2><div class="table-wrap"><table><tr><th>Department / Section</th><th>Subject</th><th>Faculty</th><th>Room</th><th>Type</th><th>Per week</th><th></th></tr>
+{% for s in subjects %}<tr><td>{{ s.section.label }}</td><td>{{ s.name }}</td><td>{{ s.faculty }}</td><td>{{ s.room }}</td><td>{{ s.kind }}</td>
+<td>{{ s.periods_per_week }}{{ ' × 2' if s.kind == 'Lab' }}</td>
+<td><form method="post" action="{{ url_for('delete_subject', subject_id=s.id) }}" onsubmit="return confirm('Delete this subject?')"><button class="danger small">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="7">No subjects yet.</td></tr>{% endfor %}</table></div></section>{% endblock %}
