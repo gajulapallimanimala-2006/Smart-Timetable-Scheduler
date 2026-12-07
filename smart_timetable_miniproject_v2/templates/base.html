@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Time Table</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><h2>Smart Time Table</h2>
+{% if session.get('username') %}<nav>
+  <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('my_timetable') }}">My Timetable</a>
+  {% if session.get('role') == 'admin' %}
+  <a href="{{ url_for('departments') }}">Departments</a>
+  <a href="{{ url_for('subjects') }}">Subjects</a>
+  <a href="{{ url_for('users') }}">Users</a>
+  {% endif %}
+  <a href="{{ url_for('logout') }}">Logout</a>
+</nav>{% endif %}</header>
+<main>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,msg in messages %}
+<div class="flash {{ category }}">{{ msg }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main></body></html>

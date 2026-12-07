@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}<h1>Users</h1>
+<section class="panel"><h2>Create account</h2>
+<form method="post"><div class="grid">
+<label>Username<input name="username" required></label>
+<label>Password<input type="password" name="password" required></label>
+<label>Role<select name="role"><option value="student">Student</option><option value="faculty">Faculty</option><option value="admin">Admin</option></select></label>
+<label>Section (students)<select name="section_id"><option value="">— none —</option>
+  {% for s in sections %}<option value="{{ s.id }}">{{ s.label }}</option>{% endfor %}</select></label>
+</div><button>Create user</button></form></section>
+<section class="panel"><h2>All users</h2><div class="table-wrap"><table><tr><th>Username</th><th>Role</th><th>Section</th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role|title }}</td><td>{{ u.section.label if u.section else '—' }}</td></tr>{% endfor %}</table></div></section>
+{% endblock %}
