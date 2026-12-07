@@ -333,13 +333,23 @@ SEED_DATA = {
         ("Machines Lab", "faculty12", "LAB-EEE", "Lab", 1)]),
 }
 
-
 def seed():
     if User.query.count() == 0:
-        db.session.add(User(username="admin", password=generate_password_hash("admin123"), role="admin"))
+        admin_password = os.getenv("ADMIN_PASSWORD", "admin123")
+
+        db.session.add(User(
+            username="admin",
+            password=generate_password_hash(admin_password),
+            role="admin"
+        ))
+
         for i in range(1, 13):
-            db.session.add(User(username=f"faculty{i}", password=generate_password_hash("faculty123"),
-                                role="faculty"))
+            db.session.add(User(
+                username=f"faculty{i}",
+                password=generate_password_hash("faculty123"),
+                role="faculty"
+            ))
+
     if Department.query.count() == 0:
         for code, (name, subs) in SEED_DATA.items():
             dept = Department(code=code, name=name)
@@ -347,11 +357,25 @@ def seed():
             dept.sections.append(sec)
             db.session.add(dept)
             db.session.flush()
+
             for n, f, r, k, c in subs:
-                db.session.add(Subject(name=n, faculty=f, room=r, section_id=sec.id, kind=k, periods_per_week=c))
+                db.session.add(Subject(
+                    name=n,
+                    faculty=f,
+                    room=r,
+                    section_id=sec.id,
+                    kind=k,
+                    periods_per_week=c
+                ))
+
             if code == "CSA-AI":
-                db.session.add(User(username="student1", password=generate_password_hash("student123"),
-                                    role="student", section_id=sec.id))
+                db.session.add(User(
+                    username="student1",
+                    password=generate_password_hash("student123"),
+                    role="student",
+                    section_id=sec.id
+                ))
+
     db.session.commit()
 
 
